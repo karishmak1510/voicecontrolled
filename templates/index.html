@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Voice Assistant</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: #fff;
+      text-align: center;
+      font-family: 'Segoe UI', sans-serif;
+      padding-top: 100px;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      background-color: #e91e63;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    #status, #output {
+      margin-top: 20px;
+      font-size: 20px;
+    }
+    #output {
+      color: #00ffaa;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎙️ AI Voice Assistant</h1>
+  <button onclick="startListening()">Start Listening</button>
+  <div id="status">Click to speak command like "add 4 and 5"</div>
+  <div id="output"></div>
+
+  <script>
+    function startListening() {
+      document.getElementById("status").innerText = "🎧 Listening...";
+      document.getElementById("output").innerText = "";
+
+      fetch("/listen")
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("status").innerText = "✅ You said: " + data.command;
+          document.getElementById("output").innerText = data.result;
+        })
+        .catch(err => {
+          document.getElementById("status").innerText = "❌ Error occurred.";
+        });
+    }
+  </script>
+</body>
+</html>
